@@ -1,6 +1,6 @@
 appId: 'lumenialauncher'
 productName: 'Lumenia Launcher'
-artifactName: '${productName}-setup-${version}.${ext}'
+artifactName: 'Lumenia-Launcher-setup-${version}.${ext}'
 
 copyright: 'Copyright © 2018-2026 Daniel Scalzi, Lumenia'
 
@@ -25,6 +25,12 @@ nsis:
   perMachine: false
   allowElevation: true
   allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: 'Lumenia Launcher'
+  installerLanguages:
+    - ko_KR
+  language: '1042'
 
 # macOS Configuration
 mac:
@@ -33,7 +39,7 @@ mac:
       arch:
         - 'x64'
         - 'arm64'
-  artifactName: '${productName}-setup-${version}-${arch}.${ext}'
+  artifactName: 'Lumenia-Launcher-setup-${version}-${arch}.${ext}'
   category: 'public.app-category.games'
 
 # Linux Configuration
