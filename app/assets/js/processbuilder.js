@@ -46,6 +46,7 @@ class ProcessBuilder {
      */
     build(){
         fs.ensureDirSync(this.gameDir)
+        this.copyDefaultSettings()
         const tempNativePath = path.join(os.tmpdir(), ConfigManager.getTempNativeFolder(), crypto.pseudoRandomBytes(16).toString('hex'))
         process.throwDeprecation = true
         this.setupLiteLoader()
@@ -147,6 +148,36 @@ class ProcessBuilder {
      * launch options. Note that liteloader is only allowed as a top level
      * mod. It must not be declared as a submodule.
      */
+    /**
+     * Copy the Lumenia default settings (options.txt, mod configs) into the game
+     * directory. A file is only copied when it does not exist yet, so the player's
+     * own changes are never overwritten.
+     */
+    copyDefaultSettings(){
+        const defaultsDir = path.join(__dirname, '..', 'defaults')
+        if(!fs.existsSync(defaultsDir)){
+            return
+        }
+        const copyMissing = (srcDir, destDir) => {
+            for(const name of fs.readdirSync(srcDir)){
+                const src = path.join(srcDir, name)
+                const dest = path.join(destDir, name)
+                if(fs.statSync(src).isDirectory()){
+                    fs.ensureDirSync(dest)
+                    copyMissing(src, dest)
+                } else if(!fs.existsSync(dest)){
+                    fs.copySync(src, dest)
+                    logger.info('Copied default setting:', path.relative(this.gameDir, dest))
+                }
+            }
+        }
+        try {
+            copyMissing(defaultsDir, this.gameDir)
+        } catch(err){
+            logger.warn('Failed to copy default settings.', err)
+        }
+    }
+
     setupLiteLoader(){
         for(let ll of this.server.modules){
             if(ll.rawModule.type === Type.LiteLoader){
