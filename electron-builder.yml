@@ -55,3 +55,9 @@ linux:
 directories:
   buildResources: 'build'
   output: 'dist'
+# Releases (auto-update feed)
+publish:
+  provider: github
+  owner: llipp9983
+  repo: HeliosLauncher
+  releaseType: release

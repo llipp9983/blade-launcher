@@ -300,6 +300,9 @@ selectAnotherAccountButton = "Select Another Account"
 checkingForUpdateButton = "Checking for Updates..."
 installNowButton = "Install Now"
 checkForUpdatesButton = "Check for Updates"
+laterButton = "Later"
+readyTitle = "Launcher Update Ready"
+readyMessage = "Version <strong>{version}</strong> has been downloaded.<br><br>Restart the launcher now to update?<br>If you choose later, it will be installed when the launcher closes."
 
 [js.auth.microsoft.error]
 noProfileTitle = "Error During Login:<br>Profile Not Set Up"

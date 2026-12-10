@@ -62,6 +62,7 @@ if(!isDev){
                     }
                 })
                 showUpdateUI(info)
+                promptInstallUpdate(info)
                 break
             case 'update-not-available':
                 loggerAutoUpdater.info('No new update found.')
@@ -102,6 +103,31 @@ if(!isDev){
  */
 function changeAllowPrerelease(val){
     ipcRenderer.send('autoUpdateAction', 'allowPrereleaseChange', val)
+}
+
+/**
+ * Ask the player to restart into a downloaded launcher update. Asked once per
+ * version; if they choose later, the update still installs when the launcher closes.
+ */
+let promptedUpdateVersion = null
+function promptInstallUpdate(info){
+    if(process.platform === 'darwin' || promptedUpdateVersion === info.version){
+        return
+    }
+    promptedUpdateVersion = info.version
+    setOverlayContent(
+        Lang.queryJS('uicore.autoUpdate.readyTitle'),
+        Lang.queryJS('uicore.autoUpdate.readyMessage', { version: info.version }),
+        Lang.queryJS('uicore.autoUpdate.installNowButton'),
+        Lang.queryJS('uicore.autoUpdate.laterButton')
+    )
+    setOverlayHandler(() => {
+        ipcRenderer.send('autoUpdateAction', 'installUpdateNow')
+    })
+    setDismissHandler(() => {
+        toggleOverlay(false)
+    })
+    toggleOverlay(true, true)
 }
 
 function showUpdateUI(info){

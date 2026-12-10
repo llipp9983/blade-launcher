@@ -298,8 +298,11 @@ selectAnotherAccountButton = "다른 계정 선택"
 
 [js.uicore.autoUpdate]
 checkingForUpdateButton = "업데이트 확인 중..."
-installNowButton = "지금 설치"
+installNowButton = "지금 업데이트"
 checkForUpdatesButton = "업데이트 확인"
+laterButton = "나중에"
+readyTitle = "런처 업데이트 준비 완료"
+readyMessage = "새 버전 <strong>{version}</strong>을(를) 내려받았습니다.<br><br>지금 런처를 다시 시작해서 업데이트할까요?<br>나중에를 누르면 런처를 닫을 때 자동으로 설치됩니다."
 
 [js.auth.microsoft.error]
 noProfileTitle = "로그인 오류:<br>프로필이 없습니다"
