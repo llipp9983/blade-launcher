@@ -5,7 +5,7 @@
     <script src="./assets/js/scripts/uicore.js"></script>
     <script src="./assets/js/scripts/uibinder.js"></script>
     <link type="text/css" rel="stylesheet" href="./assets/css/launcher.css">
-    <link type="text/css" rel="stylesheet" href="./assets/css/lumenia-theme.css">
+    <link type="text/css" rel="stylesheet" href="./assets/css/lumenia-ui.css">
     <style>
         body {
             /*background: url('assets/images/backgrounds/<%=bkid%>.jpg') no-repeat center center fixed;*/
@@ -30,6 +30,7 @@
 <body bkid="<%=bkid%>">
     <%- include('frame') %>
     <div id="main">
+        <%- include('sidebar') %>
         <%- include('welcome') %>
         <%- include('login') %>
         <%- include('waiting') %>
@@ -39,11 +40,16 @@
     </div>
     <%- include('overlay') %>
     <div id="loadingContainer">
-        <div id="loadingContent">
+        <div class="lmLoadBg" aria-hidden="true"></div>
+        <div id="loadingContent" role="status" aria-label="런처를 준비하고 있어요">
             <div id="loadSpinnerContainer">
-                <img id="loadCenterImage" src="assets/images/LoadingSeal.png">
-                <img id="loadSpinnerImage" class="rotating" src="assets/images/LoadingText.png">
+                <span id="loadSpinnerImage" class="rotating lmLoadRing" aria-hidden="true"></span>
+                <span class="lmLoadHalo" aria-hidden="true"></span>
+                <img id="loadCenterImage" src="assets/images/lumenia/server_icon.png" alt="">
             </div>
+            <div class="lmLoadName">루메니아 런처</div>
+            <div class="lmLoadSub">LUMENIA LAUNCHER</div>
+            <div class="lmLoadBar" aria-hidden="true"><i></i></div>
         </div>
     </div>
 </body>
