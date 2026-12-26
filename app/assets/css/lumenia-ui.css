@@ -353,6 +353,8 @@ body[data-launcher-update] .lmNavBadge { display: block; }
     cursor: pointer; white-space: nowrap;
 }
 .lmGhostButton img { width: 26px; height: auto; }
+.lmFolderButtons { display: flex; flex-direction: column; gap: 8px; flex: none; }
+.lmFolderButtons .lmGhostButton { height: 38px; justify-content: flex-start; }
 .lmGhostButton:hover { border-color: var(--gold-hi); background: linear-gradient(180deg, rgba(92, 78, 70, 0.8), rgba(44, 38, 40, 0.9)); }
 
 /* Launch row */

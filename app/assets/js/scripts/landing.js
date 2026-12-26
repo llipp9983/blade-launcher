@@ -24,6 +24,7 @@ const {
     extractJdk
 }                             = require('helios-core/java')
 const nodeCrypto              = require('crypto')
+const fs                      = require('fs-extra')
 
 // Internal Requirements
 const DiscordWrapper          = require('./assets/js/discordwrapper')
@@ -293,6 +294,21 @@ document.getElementById('lmOpenFolder').onclick = async () => {
     if(err){
         // Folder is created on the first launch.
         await shell.openPath(ConfigManager.getInstanceDirectory())
+    }
+}
+
+// Screenshots folder button. F2 screenshots and camera photos both land here.
+document.getElementById('lmOpenShots').onclick = async () => {
+    const dir = path.join(ConfigManager.getInstanceDirectory(), ConfigManager.getSelectedServer() || '', 'screenshots')
+    try {
+        // The game only creates this folder with the first picture.
+        await fs.ensureDir(dir)
+    } catch(err) {
+        loggerLanding.warn('Could not create the screenshots folder.', err)
+    }
+    const err = await shell.openPath(dir)
+    if(err){
+        loggerLanding.warn('Could not open the screenshots folder.', err)
     }
 }
 
