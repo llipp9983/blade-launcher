@@ -1,5 +1,5 @@
 /**
- * Script for landing.ejs (Lumenia home screen).
+ * Script for landing.ejs (Blade home screen).
  */
 // Requirements
 const {
@@ -133,12 +133,6 @@ document.getElementById('launch_button').addEventListener('click', async e => {
 
 /* Sidebar navigation */
 
-const NAV_TAB = {
-    update: 'settingsTabUpdate',
-    mods: 'settingsTabMods',
-    settings: 'settingsTabMinecraft'
-}
-
 function setActiveNav(key){
     document.querySelectorAll('.lmNavItem').forEach(btn => {
         if(btn.getAttribute('data-nav') === key){
@@ -147,12 +141,6 @@ function setActiveNav(key){
             btn.removeAttribute('aria-current')
         }
     })
-}
-
-function navKeyForTab(tabId){
-    if(tabId === 'settingsTabUpdate') return 'update'
-    if(tabId === 'settingsTabMods') return 'mods'
-    return 'settings'
 }
 
 /**
@@ -164,38 +152,45 @@ async function openSettingsTab(tabId){
     const navButton = document.querySelector(`.settingsNavItem[rSc="${tabId}"]`)
     if(getCurrentView() === VIEWS.settings){
         settingsNavItemListener(navButton, true)
-        setActiveNav(navKeyForTab(navButton.getAttribute('rSc')))
+        setActiveNav('settings')
         return
     }
     await prepareSettings()
-    setActiveNav(navKeyForTab(navButton.getAttribute('rSc')))
+    setActiveNav('settings')
     switchView(getCurrentView(), VIEWS.settings, 250, 250, () => {
         settingsNavItemListener(navButton, false)
     })
+}
+
+/**
+ * Show one of the pages that share the home screen.
+ *
+ * @param {string} page 'home' or 'server'.
+ */
+function showHomePage(page){
+    if(getCurrentView() === VIEWS.settings){
+        // Same as the settings "done" button: save, then go home.
+        document.getElementById('settingsNavDone').click()
+    }
+    document.body.setAttribute('data-page', page)
+    setActiveNav(page)
 }
 
 document.querySelectorAll('.lmNavItem').forEach(btn => {
     btn.addEventListener('click', async () => {
         btn.blur()
         const key = btn.getAttribute('data-nav')
-        if(key === 'home'){
-            if(getCurrentView() === VIEWS.settings){
-                // Same as the settings "done" button: save, then go home.
-                document.getElementById('settingsNavDone').click()
-            }
-            setActiveNav('home')
-        } else if(key === 'server'){
-            await toggleServerSelection(true)
+        if(key === 'settings'){
+            await openSettingsTab(document.body.hasAttribute('data-launcher-update') ? 'settingsTabUpdate' : 'settingsTabMinecraft')
         } else {
-            await openSettingsTab(NAV_TAB[key])
+            showHomePage(key)
         }
     })
 })
 
-// Keep the sidebar in step with the tabs inside settings.
-document.querySelectorAll('.settingsNavItem').forEach(item => {
-    item.addEventListener('click', () => setActiveNav(navKeyForTab(item.getAttribute('rSc'))))
-})
+// Settings button in the window frame (not present on macOS).
+document.getElementById('blFrameSettings')?.addEventListener('click', () => openSettingsTab('settingsTabMinecraft'))
+document.getElementById('blOpenMods').onclick = () => openSettingsTab('settingsTabMods')
 
 /**
  * Called by switchView in uibinder.js: the sidebar shows next to the
@@ -203,11 +198,12 @@ document.querySelectorAll('.settingsNavItem').forEach(item => {
  */
 function updateShell(view){
     if(view === VIEWS.landing || view === VIEWS.settings){
-        document.body.setAttribute('data-shell', '')
+        document.body.setAttribute('data-shell', view === VIEWS.landing ? 'home' : 'settings')
     } else {
         document.body.removeAttribute('data-shell')
     }
     if(view === VIEWS.landing){
+        document.body.setAttribute('data-page', 'home')
         setActiveNav('home')
     }
 }
@@ -241,7 +237,7 @@ updateSelectedAccount(ConfigManager.getSelectedAccount())
 
 /* Modpack state */
 
-const PACK_KEY = 'lumenia.packVerified'
+const PACK_KEY = 'blade.packVerified'
 
 function packFingerprint(serv){
     return nodeCrypto.createHash('sha1').update(JSON.stringify(serv.rawServer.modules || [])).digest('hex')
@@ -269,7 +265,9 @@ function updatePackState(serv){
         return
     }
     const raw = serv.rawServer
-    document.getElementById('lmMcVersion').textContent = raw.minecraftVersion
+    document.querySelectorAll('.blMcVersion').forEach(el => { el.textContent = raw.minecraftVersion })
+    document.getElementById('blAddress').textContent = raw.address
+    document.getElementById('blModCount').textContent = `${raw.modules.filter(m => m.type === 'FabricMod').length}개`
     line.textContent = `모드팩 v${raw.version} (Minecraft ${raw.minecraftVersion})`
 
     let saved = null
@@ -285,6 +283,33 @@ function updatePackState(serv){
         state.setAttribute('data-state', 'pending')
         state.firstElementChild.textContent = '게임 시작 때 모드팩을 받아요'
     }
+}
+
+// Version box: opens a small panel with the modpack and launcher state.
+const blVersion = document.getElementById('blVersion')
+const blVersionMenu = document.getElementById('blVersionMenu')
+function toggleVersionMenu(open){
+    blVersionMenu.hidden = !open
+    blVersion.setAttribute('aria-expanded', String(open))
+}
+blVersion.onclick = () => toggleVersionMenu(blVersionMenu.hidden)
+document.addEventListener('click', e => {
+    if(!document.getElementById('blVersionWrap').contains(e.target)) toggleVersionMenu(false)
+})
+document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') toggleVersionMenu(false)
+})
+document.getElementById('lmLauncherState').onclick = () => {
+    toggleVersionMenu(false)
+    openSettingsTab('settingsTabUpdate')
+}
+
+// Copy the server address.
+document.getElementById('blCopyAddress').onclick = async e => {
+    const button = e.currentTarget
+    await navigator.clipboard.writeText(document.getElementById('blAddress').textContent)
+    button.textContent = '복사됨'
+    setTimeout(() => { button.textContent = '복사' }, 1500)
 }
 
 // Game folder button.
@@ -316,9 +341,8 @@ document.getElementById('lmOpenShots').onclick = async () => {
 function showLauncherUpdateNotice(version){
     document.body.setAttribute('data-launcher-update', '')
     const title = document.getElementById('lmLauncherState')
-    title.textContent = version ? `새 런처 v${version}이 준비됐어요` : '새 런처 버전이 준비됐어요'
+    title.textContent = version ? `새 런처 v${version} 설치하기` : '새 런처 버전이 준비됐어요'
     title.setAttribute('data-action', '')
-    title.onclick = () => openSettingsTab('settingsTabUpdate')
 }
 
 // Bind selected server

@@ -149,7 +149,7 @@ class ProcessBuilder {
      * mod. It must not be declared as a submodule.
      */
     /**
-     * Copy the Lumenia default settings (options.txt, mod configs) into the game
+     * Copy the Blade default settings (options.txt, mod configs) into the game
      * directory. A file is only copied when it does not exist yet, so the player's
      * own changes are never overwritten.
      */
@@ -403,7 +403,7 @@ class ProcessBuilder {
 
         // Java Arguments
         if(process.platform === 'darwin'){
-            args.push('-Xdock:name=LumeniaLauncher')
+            args.push('-Xdock:name=BladeLauncher')
             args.push('-Xdock:icon=' + path.join(__dirname, '..', 'images', 'minecraft.icns'))
         }
         args.push('-Xmx' + ConfigManager.getMaxRAM(this.server.rawServer.id))
@@ -454,7 +454,7 @@ class ProcessBuilder {
 
         // Java Arguments
         if(process.platform === 'darwin'){
-            args.push('-Xdock:name=LumeniaLauncher')
+            args.push('-Xdock:name=BladeLauncher')
             args.push('-Xdock:icon=' + path.join(__dirname, '..', 'images', 'minecraft.icns'))
         }
         args.push('-Xmx' + ConfigManager.getMaxRAM(this.server.rawServer.id))
@@ -556,7 +556,7 @@ class ProcessBuilder {
                             val = args[i].replace(argDiscovery, tempNativePath)
                             break
                         case 'launcher_name':
-                            val = args[i].replace(argDiscovery, 'Lumenia-Launcher')
+                            val = args[i].replace(argDiscovery, 'Blade-Launcher')
                             break
                         case 'launcher_version':
                             val = args[i].replace(argDiscovery, this.launcherVersion)

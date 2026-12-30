@@ -1,13 +1,13 @@
 {
-  "name": "lumenialauncher",
-  "version": "1.2.0",
-  "productName": "Lumenia Launcher",
-  "description": "Lumenia Minecraft Server Launcher",
+  "name": "bladelauncher",
+  "version": "1.0.0",
+  "productName": "블 레이드",
+  "description": "블 레이드 마인크래프트 서버 런처",
   "author": "Daniel Scalzi (https://github.com/dscalzi/)",
   "license": "UNLICENSED",
-  "homepage": "https://github.com/llipp9983/HeliosLauncher",
+  "homepage": "https://github.com/llipp9983/blade-launcher",
   "bugs": {
-    "url": "https://github.com/llipp9983/HeliosLauncher/issues"
+    "url": "https://github.com/llipp9983/blade-launcher/issues"
   },
   "private": true,
   "main": "index.js",
@@ -47,7 +47,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/llipp9983/HeliosLauncher.git"
+    "url": "git+https://github.com/llipp9983/blade-launcher.git"
   },
   "allowScripts": {
     "electron@39.2.7": true

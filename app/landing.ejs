@@ -1,86 +1,69 @@
 <div id="landingContainer" style="display: none;">
-  <div class="lmLanding">
-    <section id="lmHero">
-        <div class="lmFireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="lmHeroText">
-            <div class="lmHeroKicker"><i></i>MINECRAFT SERVER<i></i></div>
-            <h1 class="lmHeroTitle">루메니아</h1>
-            <p class="lmHeroLine">모험과 건축, 그리고 함께 만드는 이야기</p>
-        </div>
+    <section id="blGallery" aria-hidden="true">
+        <span class="blScene blSceneWide"><img src="assets/images/blade/scene_gate.jpg" alt=""></span>
+        <span class="blScene"><img src="assets/images/blade/scene_falls.jpg" alt=""></span>
+        <span class="blScene"><img src="assets/images/blade/scene_sword.jpg" alt=""></span>
+    </section>
 
-        <button id="lmAccount" title="계정 관리">
+    <section id="blServer" class="blPanel" aria-label="서버 정보">
+        <div class="blServerMain" id="lmServerCard">
+            <h2>블 레이드</h2>
+            <dl>
+                <dt>상태</dt>
+                <dd class="lmStatusValue" id="lmServerState" data-state="loading"><i></i><span>확인 중</span></dd>
+                <dt id="landingPlayerLabel">접속자</dt>
+                <dd class="lmPlayers" id="player_count"><b>-</b></dd>
+                <dt>주소</dt>
+                <dd><span id="blAddress">-</span><button class="blButton blSmall" id="blCopyAddress">복사</button></dd>
+            </dl>
+        </div>
+        <div class="blServerSide">
+            <h2>모드팩</h2>
+            <dl>
+                <dt>버전</dt>
+                <dd><span>Minecraft <span class="blMcVersion">-</span></span></dd>
+                <dt>모드</dt>
+                <dd id="blModCount">-</dd>
+            </dl>
+            <div class="blButtons">
+                <button class="blButton" id="blOpenMods">모드 목록</button>
+                <button class="blButton" id="lmOpenFolder">게임 폴더</button>
+                <button class="blButton" id="lmOpenShots">스크린샷 폴더</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="lmLaunchIdle">
+        <div id="blVersionWrap">
+            <button id="blVersion" class="blPanel" aria-expanded="false" aria-controls="blVersionMenu">
+                <img src="assets/images/blade/grass.png" alt="">
+                <span>Minecraft <span id="lmMcVersion" class="blMcVersion">1.21.11</span></span>
+                <i class="blChevron" aria-hidden="true"></i>
+            </button>
+            <div id="blVersionMenu" class="blPanel" hidden>
+                <div class="lmPackState" id="lmPackState" data-state="unknown"><span>모드팩 확인 중</span></div>
+                <div id="lmPackLine">모드팩 정보를 불러오는 중</div>
+                <button id="lmLauncherState">런처 v<span id="lmLauncherVersion"></span> 업데이트 확인</button>
+            </div>
+        </div>
+        <button id="lmAccount" class="blPanel" title="계정 관리">
             <span id="avatarContainer" class="lmAvatar"></span>
             <span class="lmAccountText">
                 <span id="user_text"><%- lang('landing.usernamePlaceholder') %></span>
-                <span class="lmAccountState"><i></i><span id="lmAccountState">로그인됨</span></span>
+                <span id="lmAccountState">로그인됨</span>
             </span>
-            <span class="lmChevron" aria-hidden="true"></span>
         </button>
-    </section>
-
-    <section class="lmStatusRow">
-        <div class="lmCard lmStatusCard" id="lmServerCard">
-            <div class="lmStatusCell">
-                <img class="lmStatusIcon" src="assets/images/lumenia/ic_server.png" alt="">
-                <div>
-                    <div class="lmLabel">서버 상태</div>
-                    <div class="lmStatusValue" id="lmServerState" data-state="loading"><i></i><span>확인 중</span></div>
-                </div>
-            </div>
-            <div class="lmStatusDivider"></div>
-            <div class="lmStatusCell">
-                <img class="lmStatusIcon" src="assets/images/lumenia/ic_players.png" alt="">
-                <div>
-                    <div class="lmLabel" id="landingPlayerLabel">접속자</div>
-                    <div class="lmPlayers" id="player_count"><b>-</b></div>
-                </div>
-            </div>
+    </div>
+    <div id="launch_details" class="blPanel" style="display: none;">
+        <div class="lmProgressTop">
+            <span id="launch_details_text"><%- lang('landing.launchDetails') %></span>
+            <span id="launch_progress_label">0%</span>
         </div>
-
-        <div class="lmCard lmStatusCard" id="lmVersionCard">
-            <div class="lmStatusCell">
-                <img class="lmGrass" src="assets/images/lumenia/ic_grass.png" alt="">
-                <div>
-                    <div class="lmVersionLine"><span class="lmLabel">버전</span><b id="lmMcVersion">-</b></div>
-                    <div class="lmPackState" id="lmPackState" data-state="unknown"><span>모드팩 확인 중</span></div>
-                </div>
-            </div>
-            <div class="lmFolderButtons">
-                <button class="lmGhostButton" id="lmOpenShots">
-                    <img src="assets/images/lumenia/ic_camera.png" alt="">
-                    스크린샷 폴더
-                </button>
-                <button class="lmGhostButton" id="lmOpenFolder">
-                    <img src="assets/images/lumenia/ic_folder.png" alt="">
-                    게임 폴더 열기
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <section class="lmLaunchRow">
-        <div class="lmCard lmLaunchBar">
-            <div id="lmLaunchIdle" class="lmLaunchIdle">
-                <img class="lmCheck" id="lmUpdateIcon" src="assets/images/lumenia/ic_check_big.png" alt="">
-                <div>
-                    <div class="lmLaunchTitle" id="lmLauncherState">최신 버전입니다.</div>
-                    <div class="lmLaunchSub" id="lmPackLine">모드팩 정보를 불러오는 중</div>
-                </div>
-            </div>
-            <div id="launch_details" class="lmLaunchProgress" style="display: none;">
-                <div class="lmProgressTop">
-                    <span id="launch_details_text"><%- lang('landing.launchDetails') %></span>
-                    <span id="launch_progress_label">0%</span>
-                </div>
-                <progress id="launch_progress" value="0" max="100"></progress>
-            </div>
-        </div>
-        <div id="launch_content" class="lmLaunchWrap">
-            <button id="launch_button" class="lmPlay" aria-label="게임 시작"></button>
-            <button id="server_selection_button" hidden></button>
-        </div>
-    </section>
-  </div>
-
+        <progress id="launch_progress" value="0" max="100"></progress>
+    </div>
+    <div id="launch_content">
+        <button id="launch_button" aria-label="게임 실행"></button>
+        <button id="server_selection_button" hidden></button>
+    </div>
     <script src="./assets/js/scripts/landing.js"></script>
 </div>

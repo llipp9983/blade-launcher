@@ -203,7 +203,7 @@ downloadingFiles = "파일을 내려받는 중.."
 errorDuringFileDownloadTitle = "파일 다운로드 중 오류"
 preparingToLaunch = "실행을 준비하는 중.."
 launchingGame = "게임을 실행하는 중.."
-launchWrapperNotDownloaded = "핵심 파일(LaunchWrapper)을 제대로 내려받지 못해 게임을 실행할 수 없습니다.<br><br>백신 프로그램을 잠시 끄고 다시 실행해 보세요.<br><br>문제가 계속되면 <a href=\"https://github.com/llipp9983/HeliosLauncher/issues\">문의</a>에 사용 중인 백신 프로그램을 알려 주세요."
+launchWrapperNotDownloaded = "핵심 파일(LaunchWrapper)을 제대로 내려받지 못해 게임을 실행할 수 없습니다.<br><br>백신 프로그램을 잠시 끄고 다시 실행해 보세요.<br><br>문제가 계속되면 <a href=\"https://github.com/llipp9983/blade-launcher/issues\">문의</a>에 사용 중인 백신 프로그램을 알려 주세요."
 doneEnjoyServer = "완료! 즐거운 시간 보내세요!"
 checkConsoleForDetails = "자세한 내용은 콘솔(CTRL + Shift + i)을 확인해 주세요."
 
@@ -212,8 +212,8 @@ checking = "소식을 확인하는 중"
 
 [js.landing.discord]
 loading = "게임을 불러오는 중.."
-joining = "루메니아로 떠나는 중!"
-joined = "루메니아를 탐험하는 중!"
+joining = "블 레이드로 떠나는 중!"
+joined = "블 레이드를 탐험하는 중!"
 
 [js.overlay]
 dismiss = "닫기"

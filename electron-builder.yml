@@ -1,8 +1,8 @@
-appId: 'lumenialauncher'
-productName: 'Lumenia Launcher'
-artifactName: 'Lumenia-Launcher-setup-${version}.${ext}'
+appId: 'bladelauncher'
+productName: '블 레이드'
+artifactName: 'Blade-Launcher-setup-${version}.${ext}'
 
-copyright: 'Copyright © 2018-2026 Daniel Scalzi, Lumenia'
+copyright: 'Copyright © 2018-2026 Daniel Scalzi, Blade'
 
 asar: true
 compression: 'maximum'
@@ -15,6 +15,7 @@ extraResources:
 
 # Windows Configuration
 win: 
+  executableName: 'BladeLauncher'
   target: 
     - target: 'nsis'
       arch: 'x64'
@@ -27,7 +28,7 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: always
   createStartMenuShortcut: true
-  shortcutName: 'Lumenia Launcher'
+  shortcutName: '블 레이드'
   installerLanguages:
     - ko_KR
   language: '1042'
@@ -39,14 +40,14 @@ mac:
       arch:
         - 'x64'
         - 'arm64'
-  artifactName: 'Lumenia-Launcher-setup-${version}-${arch}.${ext}'
+  artifactName: 'Blade-Launcher-setup-${version}-${arch}.${ext}'
   category: 'public.app-category.games'
 
 # Linux Configuration
 linux: 
   target: 'AppImage'
-  maintainer: 'Lumenia'
-  vendor: 'Lumenia'
+  maintainer: 'Blade'
+  vendor: 'Blade'
   synopsis: 'Modded Minecraft Launcher'
   description: 'Custom launcher which allows users to join modded servers. All mods, configurations, and updates are handled automatically.'
   category: 'Game'
@@ -59,5 +60,5 @@ directories:
 publish:
   provider: github
   owner: llipp9983
-  repo: HeliosLauncher
+  repo: blade-launcher
   releaseType: release
