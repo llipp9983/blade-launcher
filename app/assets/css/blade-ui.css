@@ -78,7 +78,7 @@ body:not([data-shell]) #blFrameSettings { display: none; }
 #blLogo, #lmSidebar { display: none; position: absolute; z-index: 20; }
 body[data-shell] #blLogo { display: block; }
 body[data-shell] #lmSidebar { display: flex; }
-#blLogo { left: calc(126 * var(--u)); top: calc(20 * var(--u)); width: calc(610 * var(--u)); pointer-events: none; }
+#blLogo { left: calc(64 * var(--u)); top: calc(20 * var(--u)); width: calc(672 * var(--u)); pointer-events: none; }
 #blLogo img { display: block; width: 100%; }
 body[data-shell="settings"] #blLogo { left: calc(28 * var(--u)); top: calc(110 * var(--u)); width: calc(266 * var(--u)); }
 #lmSidebar {
