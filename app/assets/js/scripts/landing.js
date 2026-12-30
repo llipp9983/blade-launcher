@@ -368,40 +368,67 @@ server_selection_button.onclick = async e => {
 
 /* Server status */
 
-const refreshServerStatus = async (fade = false) => {
-    loggerLanding.info('Refreshing Server Status')
-    const card = document.getElementById('lmServerCard')
-    const stateEl = document.getElementById('lmServerState')
-    const countEl = document.getElementById('player_count')
+/**
+ * Flatten a server description to plain text. helios-core reads the response
+ * byte by byte, so Korean text has to be decoded again as UTF-8.
+ */
+function readMotd(part){
+    if(part == null) return ''
+    if(typeof part === 'string') return Buffer.from(part, 'latin1').toString('utf8').replace(/§./g, '')
+    if(Array.isArray(part)) return part.map(readMotd).join('')
+    return readMotd(part.text) + readMotd(part.extra)
+}
 
-    let online = false
-    let players = null
+function showOnlinePlayers(players){
+    const list = document.getElementById('blOnline')
+    // Servers may hide names behind a nil UUID, and only send up to 12 of them.
+    const named = (players?.sample ?? []).filter(p => /^[\w]{1,16}$/.test(p.name) && /^[0-9a-f-]{36}$/i.test(p.id) && !/^[0-]+$/.test(p.id)).slice(0, 4)
+    const items = named.map(p => {
+        const item = document.createElement('li')
+        const head = document.createElement('img')
+        head.src = `https://mc-heads.net/avatar/${p.id}/32`
+        head.alt = ''
+        item.append(head, p.name)
+        return item
+    })
+    const rest = (players?.online ?? 0) - named.length
+    if(named.length > 0 && rest > 0){
+        const more = document.createElement('li')
+        more.textContent = `외 ${rest}명`
+        items.push(more)
+    }
+    list.replaceChildren(...items)
+}
+
+const refreshServerStatus = async () => {
+    loggerLanding.info('Refreshing Server Status')
+
+    let status = null
     try {
         const serv = (await DistroAPI.getDistribution()).getServerById(ConfigManager.getSelectedServer())
-        const servStat = await getServerStatus(47, serv.hostname, serv.port)
-        online = true
-        players = servStat.players
+        status = await getServerStatus(47, serv.hostname, serv.port)
     } catch (err) {
         loggerLanding.warn('Unable to refresh server status, assuming offline.')
         loggerLanding.debug(err)
     }
 
-    if(online){
-        card.setAttribute('data-online', '')
-        stateEl.setAttribute('data-state', 'online')
-        stateEl.lastElementChild.textContent = '정상'
-        countEl.innerHTML = `<b>${Number(players.online)}</b> / ${Number(players.max)}`
-    } else {
-        card.removeAttribute('data-online')
-        stateEl.setAttribute('data-state', 'offline')
-        stateEl.lastElementChild.textContent = '오프라인'
-        countEl.innerHTML = '<b>-</b>'
-    }
+    const online = Number(status?.players?.online ?? 0)
+    const max = Number(status?.players?.max ?? 0)
+    document.querySelectorAll('.blState').forEach(el => {
+        el.setAttribute('data-state', status ? 'online' : 'offline')
+        el.lastElementChild.textContent = status ? '정상' : '오프라인'
+    })
+    document.querySelectorAll('.blCount').forEach(el => {
+        el.innerHTML = status ? `<b>${online}</b> / ${max}` : '<b>-</b>'
+    })
+    document.getElementById('blMeterFill').style.width = max > 0 ? `${Math.min(100, online / max * 100)}%` : '0'
+    document.getElementById('blMotd').textContent = status ? readMotd(status.description).replace(/\s+/g, ' ').trim() : '서버에 연결할 수 없어요. 점검 중일 수 있어요.'
+    showOnlinePlayers(status?.players)
 }
 
 // Server Status is refreshed in uibinder.js on distributionIndexDone.
 // Then once a minute while the launcher is open.
-let serverStatusListener = setInterval(() => refreshServerStatus(true), 60000)
+let serverStatusListener = setInterval(() => refreshServerStatus(), 60000)
 
 /**
  * Shows an error overlay, toggles off the launch area.

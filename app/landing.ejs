@@ -1,18 +1,36 @@
 <div id="landingContainer" style="display: none;">
-    <section id="blGallery" aria-hidden="true">
-        <span class="blScene blSceneWide"><img src="assets/images/blade/scene_gate.jpg" alt=""></span>
-        <span class="blScene"><img src="assets/images/blade/scene_falls.jpg" alt=""></span>
-        <span class="blScene"><img src="assets/images/blade/scene_sword.jpg" alt=""></span>
+    <section id="blHome">
+        <div class="blPanel blLive" aria-label="서버 현황">
+            <div class="blLiveTop">
+                <img src="assets/images/blade/icon.png" alt="">
+                <div class="blLiveName">
+                    <h2>블 레이드</h2>
+                    <p id="blMotd">서버 소개를 불러오는 중</p>
+                </div>
+                <span class="lmStatusValue blState" data-state="loading"><i></i><span>확인 중</span></span>
+            </div>
+            <div class="blLivePlayers">
+                <div class="blCountLine"><span>지금 접속 중</span><span class="blCount"><b>-</b></span></div>
+                <div class="blMeter" aria-hidden="true"><i id="blMeterFill"></i></div>
+                <ul id="blOnline"></ul>
+            </div>
+        </div>
+        <div class="blPanel blQuick">
+            <h2>바로가기</h2>
+            <button class="blButton" id="lmOpenShots">스크린샷 폴더</button>
+            <button class="blButton" id="lmOpenFolder">게임 폴더</button>
+            <button class="blButton" id="blOpenMods">모드 목록</button>
+        </div>
     </section>
 
     <section id="blServer" class="blPanel" aria-label="서버 정보">
-        <div class="blServerMain" id="lmServerCard">
+        <div class="blServerMain">
             <h2>블 레이드</h2>
             <dl>
                 <dt>상태</dt>
-                <dd class="lmStatusValue" id="lmServerState" data-state="loading"><i></i><span>확인 중</span></dd>
-                <dt id="landingPlayerLabel">접속자</dt>
-                <dd class="lmPlayers" id="player_count"><b>-</b></dd>
+                <dd class="lmStatusValue blState" data-state="loading"><i></i><span>확인 중</span></dd>
+                <dt>접속자</dt>
+                <dd class="blCount"><b>-</b></dd>
                 <dt>주소</dt>
                 <dd><span id="blAddress">-</span><button class="blButton blSmall" id="blCopyAddress">복사</button></dd>
             </dl>
@@ -25,11 +43,6 @@
                 <dt>모드</dt>
                 <dd id="blModCount">-</dd>
             </dl>
-            <div class="blButtons">
-                <button class="blButton" id="blOpenMods">모드 목록</button>
-                <button class="blButton" id="lmOpenFolder">게임 폴더</button>
-                <button class="blButton" id="lmOpenShots">스크린샷 폴더</button>
-            </div>
         </div>
     </section>
 
