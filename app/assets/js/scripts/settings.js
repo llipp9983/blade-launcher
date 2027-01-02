@@ -1176,14 +1176,6 @@ settingsMinRAMRange.onchange = (e) => {
         bar.style.background = null
     }
 
-    // Increase maximum memory if the minimum exceeds its value.
-    if(sMaxV < sMinV){
-        const sliderMeta = calculateRangeSliderMeta(settingsMaxRAMRange)
-        updateRangedSlider(settingsMaxRAMRange, sMinV,
-            ((sMinV-sliderMeta.min)/sliderMeta.step)*sliderMeta.inc)
-        settingsMaxRAMLabel.innerHTML = sMinV.toFixed(1) + 'G'
-    }
-
     // Update label
     settingsMinRAMLabel.innerHTML = sMinV.toFixed(1) + 'G'
 }
@@ -1230,9 +1222,24 @@ function calculateRangeSliderMeta(v){
         min: Number(v.getAttribute('min')),
         step: Number(v.getAttribute('step')),
     }
-    val.ticks = (val.max-val.min)/val.step
-    val.inc = 100/val.ticks
+    val.ticks = Math.max(0, Math.round((val.max-val.min)/val.step))
+    val.inc = val.ticks > 0 ? 100/val.ticks : 0
     return val
+}
+
+/**
+ * Move a ranged slider to the closest step for the given value.
+ * 
+ * @param {Element} v The ranged slider to move.
+ * @param {number} value The requested value.
+ */
+function setRangeSliderValue(v, value){
+    const meta = calculateRangeSliderMeta(v)
+    // The minimum stops at the maximum instead of pushing it up.
+    const limit = v === settingsMinRAMRange ? Number(settingsMaxRAMRange.getAttribute('value')) : meta.max
+    const wanted = Math.min(Math.max(value, meta.min), meta.max, Math.max(limit, meta.min))
+    const index = Math.round((wanted-meta.min)/meta.step)
+    updateRangedSlider(v, meta.min+index*meta.step, index*meta.inc)
 }
 
 /**
@@ -1240,48 +1247,31 @@ function calculateRangeSliderMeta(v){
  * just divs now :').
  */
 function bindRangeSlider(){
-    Array.from(document.getElementsByClassName('rangeSlider')).map((v) => {
-
-        // Reference the track (thumb).
-        const track = v.getElementsByClassName('rangeSliderTrack')[0]
+    Array.from(document.getElementsByClassName('rangeSlider')).forEach((v) => {
 
         // Set the initial slider value.
-        const value = v.getAttribute('value')
-        const sliderMeta = calculateRangeSliderMeta(v)
+        setRangeSliderValue(v, Number(v.getAttribute('value')))
 
-        updateRangedSlider(v, value, ((value-sliderMeta.min)/sliderMeta.step)*sliderMeta.inc)
-
-        // The magic happens when we click on the track.
-        track.onmousedown = (e) => {
-
-            // Stop moving the track on mouse up.
-            document.onmouseup = (e) => {
-                document.onmousemove = null
-                document.onmouseup = null
-            }
-
-            // Move slider according to the mouse position.
-            document.onmousemove = (e) => {
-
-                // Distance from the beginning of the bar in pixels.
-                const diff = e.pageX - v.offsetLeft - track.offsetWidth/2
-                
-                // Don't move the track off the bar.
-                if(diff >= 0 && diff <= v.offsetWidth-track.offsetWidth/2){
-
-                    // Convert the difference to a percentage.
-                    const perc = (diff/v.offsetWidth)*100
-                    // Calculate the percentage of the closest notch.
-                    const notch = Number(perc/sliderMeta.inc).toFixed(0)*sliderMeta.inc
-
-                    // If we're close to that notch, stick to it.
-                    if(Math.abs(perc-notch) < sliderMeta.inc/2){
-                        updateRangedSlider(v, sliderMeta.min+(sliderMeta.step*(notch/sliderMeta.inc)), notch)
-                    }
-                }
-            }
+        // Measure against the viewport. offsetLeft is relative to the settings
+        // panel, which is not at the left edge of the window.
+        const moveTo = (e) => {
+            const rect = v.getBoundingClientRect()
+            const meta = calculateRangeSliderMeta(v)
+            setRangeSliderValue(v, meta.min + (e.clientX-rect.left)/rect.width*(meta.max-meta.min))
         }
-    }) 
+
+        v.onpointerdown = (e) => {
+            if(e.button !== 0) return
+            e.preventDefault()
+            // Keep receiving moves when the cursor leaves the slider or window.
+            v.setPointerCapture(e.pointerId)
+            // Grabbing the thumb must not change the value by itself.
+            if(!e.target.classList.contains('rangeSliderTrack')) moveTo(e)
+        }
+        v.onpointermove = (e) => {
+            if(v.hasPointerCapture(e.pointerId)) moveTo(e)
+        }
+    })
 }
 
 /**

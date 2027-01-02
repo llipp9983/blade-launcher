@@ -254,6 +254,10 @@ body[data-page="server"] #blHome, body:not([data-page="server"]) #blServer { dis
 input:checked + .toggleSwitchSlider, .settingsSwitchContainer input:checked + .toggleSwitchSlider { background-color: var(--violet) !important; border-color: var(--edge-hi) !important; }
 /* 패치 노트는 쓰지 않는다. */
 .settingsChangelogContainer { display: none !important; }
+/* 얇은 막대 위아래로도 잡을 수 있게 한다. */
+.rangeSlider { cursor: pointer; touch-action: none; }
+.rangeSlider::before { content: ''; position: absolute; inset: -11px -4px; }
+.rangeSliderTrack { transform: translateX(-50%); }
 
 /* ---------- 로그인과 대화상자 ---------- */
 #welcomeContainer, #loginContainer, #loginOptionsContainer, #waitingContainer { background: rgba(22, 20, 46, 0.74); }
